@@ -21,6 +21,9 @@ PLAN = (
     "20 clinics near you and let the agent draft the first pitch."
 )
 
+# The gate requires 1-900 characters: refuse to write anything else.
+assert 1 <= len(PLAN) <= 900 and PLAN.strip(), "entry plan must be 1-900 characters"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
